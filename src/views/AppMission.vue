@@ -5,7 +5,15 @@
 
 <template>
 	<NcSettingsSection :name="t('privacy', 'Your {serverName} account', { serverName })">
-		<p>{{ t('privacy', 'Your data represents who you are and can easily be abused. We at Nextcloud believe that you have a right to decide what happens with your data. Nextcloud protects your rights as defined in the User Data Manifesto!') }}</p>
+		<!-- PeerMind branding: the instance's own privacy information instead of the software maker's manifesto. -->
+		<p v-if="privacyUrl">
+			{{ t('privacy', 'Privacy information for {serverName} is in its documentation.', { serverName }) }}
+			<a
+				class="mission__link"
+				target="_blank"
+				rel="noreferrer noopener"
+				:href="privacyUrl">{{ t('privacy', 'Read the privacy information ↗') }}</a>
+		</p>
 	</NcSettingsSection>
 </template>
 
@@ -16,4 +24,12 @@ import { NcSettingsSection } from '@nextcloud/vue'
 
 // @ts-expect-error - theming capabilities exist but are not typed yet
 const serverName = getCapabilities()?.theming?.name || 'Nextcloud'
+// @ts-expect-error - theming capabilities exist but are not typed yet
+const privacyUrl = getCapabilities()?.theming?.privacyUrl || null
 </script>
+
+<style lang="scss" scoped>
+.mission__link {
+	text-decoration: underline;
+}
+</style>

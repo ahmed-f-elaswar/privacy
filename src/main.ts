@@ -8,13 +8,12 @@ import { createApp } from 'vue'
 import Mission from './views/AppMission.vue'
 import Access from './views/DataAccess.vue'
 import Location from './views/DataLocation.vue'
-import Manifesto from './views/UserManifesto.vue'
 
 const isAdmin = getCurrentUser()?.isAdmin ?? false
 
+// PeerMind branding: the software maker's User Data Manifesto section is not mounted.
 const apps = [
 	{ el: '#privacy-mission', component: Mission },
-	{ el: '#privacy-manifesto', component: Manifesto },
 	{ el: '#privacy-access', component: Access },
 	{ el: '#privacy-location', component: Location },
 ] as const
